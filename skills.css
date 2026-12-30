@@ -1,0 +1,8 @@
+#skills{scroll-margin-top:36px}
+.skill-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;margin:0;padding:0;list-style:none}
+.skill-list li{display:flex;align-items:flex-start;gap:18px;border-top:1px solid var(--line);padding:27px 0}
+.skill-list svg{width:25px;flex:none;margin-top:3px;stroke:var(--v);stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.skill-list h4{font-size:clamp(20px,1.65vw,26px);letter-spacing:-.04em;margin:0}
+.skill-list p{margin:7px 0 10px;color:#ddd7da;font-size:clamp(14px,1.12vw,17px);line-height:1.5;max-width:none}
+.skill-list small{display:block;font:500 13px/1.5 M,Arial;letter-spacing:0;color:#afa5ab}
+@media(max-width:740px){.skill-list{grid-template-columns:1fr}.skill-list li{gap:14px;padding:20px 0}.skill-list svg{width:21px}.toolkit h3{margin-bottom:26px}}

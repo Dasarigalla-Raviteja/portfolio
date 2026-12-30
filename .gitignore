@@ -1,0 +1,16 @@
+# Local tooling and archives
+/tmp/
+/.vercel/
+node_modules/
+.env*
+*.zip
+# Unused drafts and earlier designs
+/logos/
+/preview.jpg
+/raviteja-clean.png
+/resume.pdf
+/robot.js
+/robot.png
+/skills.js
+/three.min.js
+/projects/*.png

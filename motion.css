@@ -1,0 +1,52 @@
+main>section>label,#contact>a{display:inline-block}
+.art[data-demo="1"] circle,.art[data-demo="2"] rect{transform-box:fill-box;transform-origin:center}
+.art[data-demo="2"] rect{transform-origin:left center}
+.art[data-demo="1"] svg{background-image:linear-gradient(transparent 74%,#7cfbaf33 98%,#90ffbf 100%);background-size:100% 100%;background-repeat:no-repeat;background-position:0 -500px}
+#about>h2{margin-top:64px;scroll-margin-top:30px}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:scroll()){
+  body:before{content:'';position:fixed;top:0;left:0;width:100%;height:3px;z-index:10;pointer-events:none;background:linear-gradient(90deg,#bd2318,#ff7657);transform-origin:left;animation:reading linear both;animation-timeline:scroll(root)}
+  @keyframes reading{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ }
+ .highlights a span,.project-title img,nav em,.art,.credentials li{transition:transform .38s ease,border-color .38s,background-color .38s}
+ .highlights a:hover span{transform:translate(3px,-3px)}
+ .highlights a:last-of-type:hover span{transform:translateY(4px)}
+ .logo:hover em{transform:skew(-12deg) translateX(-4px)}
+ article:is(:hover,:focus-within) .project-title img{transform:rotate(-6deg) scale(1.08)}
+ article:is(:hover,:focus-within) .art{border-color:#ff59478a}
+ .credentials li:is(:hover,:focus-within){border-color:var(--v);background-color:#ff594709}
+ .credentials strong{transition:transform .32s}
+ .credentials li:is(:hover,:focus-within) strong{transform:translateX(5px)}
+ :is(aside,article,.credentials,#contact) a,.about-link{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .4s,color .3s,transform .3s}
+ :is(aside,article,.credentials,#contact) a:is(:hover,:focus-visible),.about-link:hover{background-size:100% 1px}
+ .art button:active{transform:scale(.95)}
+}
+@media(prefers-reduced-motion:reduce){
+ a,button{transition:none}
+ a:hover,button:hover{transform:none}
+}
+@media(max-width:800px){article,.bio{gap:24px}.controls{flex-wrap:wrap}}
+
+/* Temporary photo cues never take clicks away from the demo. */
+.project-preview summary > span[aria-hidden],.skill-trace,.glint{position:absolute;display:block;pointer-events:none;opacity:0}
+.project-preview[open] summary > span[aria-hidden]{display:none}
+.leaf-top,.leaf-center,.leaf-low{border:1.5px solid #fff;aspect-ratio:1;border-radius:50%;box-shadow:0 0 10px #fff9;translate:-50% -50%}
+.leaf-top{left:36.7%;top:23%;width:6%}
+.leaf-center{left:54.5%;top:38.5%;width:8%}
+.leaf-low{left:55.4%;top:62%;width:6%}
+.scanner{left:23%;top:-34%;width:36%;height:56%;background:linear-gradient(transparent 80%,#ff283359);border-bottom:2px solid #ff4454;filter:drop-shadow(0 0 4px red)}
+.booking{top:69%;left:16%;width:7%;height:5%;transform:skew(-11deg);background:#b23221aa;border:1px solid #fff3cf;box-shadow:0 0 6px #ffc983}
+.skill-list li{position:relative}
+.skill-trace{height:1px;top:-1px;left:0;right:0;background:linear-gradient(90deg,#ff5a43,#ffab8c);transform-origin:left}
+.medal{transform-origin:50% -25%}
+.coin .glint{inset:-15%;opacity:1;translate:-100% 0;background:linear-gradient(110deg,transparent 36%,#fff9 50%,transparent 64%)}
+
+/* The papers share one grid cell, so the gallery keeps its original size. */
+.mount.stack:before,.mount.stack:after{display:none}
+.mount.stack .enlarge,.mount.stack .paper{grid-area:1/1;position:relative;inset:auto}
+.mount.stack .paper{
+  width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;
+  contain:size;pointer-events:none;background:#fff;transform:rotate(var(--tilt));
+  box-shadow:0 4px 13px #0006;filter:brightness(.92)
+}
+.mount.stack .paper[hidden]{display:none}
